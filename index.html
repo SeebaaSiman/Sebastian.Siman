@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- El título cambia según la sección y el idioma (components/DocumentTitle.jsx) -->
+    <title>Sebastián Siman · Desarrollador web</title>
+    <meta
+      name="description"
+      content="Portfolio de Sebastián Siman, desarrollador web front-end: proyectos con React, JavaScript y Node.js, certificaciones en desarrollo y QA, y CV."
+    />
+    <meta name="application-name" content="Sebastián Siman" />
+    <meta name="author" content="Sebastián Siman" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://seebaasiman.github.io/Sebastian.Siman/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- misma URL que en GlobalStyle.js, si no se descargan dos veces -->
+    <link rel="preload" href="/fonts/Boska-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/BebasNeue-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Zodiak-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sebastián Siman" />
+    <meta property="og:title" content="Sebastián Siman · Desarrollador web" />
+    <meta
+      property="og:description"
+      content="Proyectos con React, JavaScript y Node.js, certificaciones en desarrollo y QA, y CV."
+    />
+    <meta property="og:url" content="https://seebaasiman.github.io/Sebastian.Siman/" />
+    <meta property="og:image" content="https://seebaasiman.github.io/Sebastian.Siman/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sebastián Siman, desarrollador web front-end" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sebastián Siman",
+        "jobTitle": "Desarrollador web front-end",
+        "url": "https://seebaasiman.github.io/Sebastian.Siman/",
+        "image": "https://seebaasiman.github.io/Sebastian.Siman/og-image.png",
+        "sameAs": ["https://www.linkedin.com/in/sebasti%C3%A1nsiman/", "https://github.com/SeebaaSiman"]
+      }
+    </script>
+
+    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- evita el destello blanco con el tema oscuro mientras carga el JS -->
+    <script>
+      try {
+        if (JSON.parse(localStorage.getItem("theme"))) {
+          document.documentElement.style.background = "#111827";
+          document.querySelector('meta[name="theme-color"]').content = "#111827";
+        }
+      } catch {
+        /* sin localStorage */
+      }
+    </script>
+    <style>
+      html {
+        background: #f5f5f5;
+      }
+      noscript p {
+        max-width: 32rem;
+        margin: 4rem auto;
+        padding: 0 1.25rem;
+        color: #1e2a44;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      <p>
+        Mi portfolio necesita JavaScript para funcionar. Activalo en tu navegador y volvé a cargar la página.
+      </p>
+      <p lang="en">
+        This portfolio needs JavaScript to work. Please enable it in your browser and reload the page.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

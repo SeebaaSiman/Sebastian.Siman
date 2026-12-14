@@ -1,0 +1,64 @@
+# Mide las demos una vez por mes y abre un PR si cambian los puntajes.
+# Necesita "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General).
+# PAGESPEED_API_KEY es opcional: sin la clave mide con el Chrome del runner.
+
+name: Lighthouse
+
+on:
+  schedule:
+    - cron: "0 9 1 * *" # día 1 de cada mes, 9:00 UTC (6:00 en Argentina)
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Dónde medir"
+        type: choice
+        options: [auto, pagespeed, local]
+        default: auto
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: false
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Medir las demos
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          SOURCE: ${{ inputs.source || 'auto' }}
+        run: npm run lighthouse -- --source "$SOURCE" --out lighthouse-reports
+
+      - name: Resumen en la ejecución
+        if: always()
+        run: cat lighthouse-reports/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports
+          retention-days: 30
+
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: lighthouse/actualizacion
+          delete-branch: true
+          add-paths: src/data/lighthouse.json
+          commit-message: "chore: actualizar métricas de Lighthouse"
+          title: "Métricas de Lighthouse actualizadas"
+          body-path: lighthouse-reports/summary.md

@@ -1,0 +1,65 @@
+{
+  "formFactor": "mobile",
+  "projects": {
+    "costopyme": {
+      "performance": 40,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 92,
+      "date": "2026-12-14",
+      "source": "lighthouse-local",
+      "lighthouseVersion": "13.8.0",
+      "runs": 3
+    },
+    "screen-capture-x": {
+      "performance": 82,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 91,
+      "date": "2026-12-14",
+      "source": "lighthouse-local",
+      "lighthouseVersion": "13.8.0",
+      "runs": 3
+    },
+    "chat-non-contact-whatsapp": {
+      "performance": 87,
+      "accessibility": 85,
+      "bestPractices": 100,
+      "seo": 91,
+      "date": "2026-12-14",
+      "source": "lighthouse-local",
+      "lighthouseVersion": "13.8.0",
+      "runs": 3
+    },
+    "heroes-app": {
+      "performance": 95,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 90,
+      "date": "2026-12-14",
+      "source": "lighthouse-local",
+      "lighthouseVersion": "13.8.0",
+      "runs": 3
+    },
+    "celestial-chronicle": {
+      "performance": 93,
+      "accessibility": 97,
+      "bestPractices": 100,
+      "seo": 91,
+      "date": "2026-12-14",
+      "source": "lighthouse-local",
+      "lighthouseVersion": "13.8.0",
+      "runs": 3
+    },
+    "expenses-calculator": {
+      "performance": 95,
+      "accessibility": 95,
+      "bestPractices": 100,
+      "seo": 91,
+      "date": "2026-12-14",
+      "source": "lighthouse-local",
+      "lighthouseVersion": "13.8.0",
+      "runs": 3
+    }
+  }
+}
