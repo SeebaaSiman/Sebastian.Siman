@@ -531,3 +531,19 @@ export const LightboxClose = styled(LightboxBtn)`
   top: 1rem;
   right: 1rem;
 `;
+
+export const LighthouseDesktop = styled.div`
+  display: none;
+
+  @media ${device.tablet} {
+    display: block;
+  }
+`;
+
+export const LighthouseMobile = styled.div`
+  display: block;
+
+  @media ${device.tablet} {
+    display: none;
+  }
+`;

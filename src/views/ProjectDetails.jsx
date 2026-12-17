@@ -16,13 +16,14 @@ import {
   Section,
   FeatureList,
   DecisionList,
-  LighthouseFooter,
-  LighthouseList,
   ProjectNav,
+  LighthouseMobile,
+  LighthouseDesktop,
 } from "@/styles/product-details-style";
 import { ButtonLink } from "@/styles/button-link-style";
-import { BASE_URL } from "@/services/routes/paths";
 import { ButtonArrow } from "@/components/ButtonArrow";
+import { BASE_URL } from "@/services/routes/paths";
+import { Lighthouse } from "@/components/Lighthouse";
 
 const LIGHTHOUSE_KEYS = ["performance", "accessibility", "bestPractices", "seo"];
 const pageSpeedUrl = (url) =>
@@ -103,26 +104,57 @@ const ProjectDetails = ({ project, prev, next }) => {
               {project.stack.map((name) => (
                 <Chip key={name}>{name}</Chip>
               ))}
+              <Actions {...anim()}>
+                {project.status === "wip" && <StatusBadge>{t.wip}</StatusBadge>}
+                {demo && (
+                  <ButtonLink href={demo} target="_blank" rel="noopener noreferrer" {...cursor}>
+                    {t.demo}
+                    <ButtonArrow />
+                  </ButtonLink>
+                )}
+                {repo && (
+                  <ButtonLink href={repo} target="_blank" rel="noopener noreferrer" {...cursor}>
+                    {t.code}
+                    <ButtonArrow />
+                  </ButtonLink>
+                )}
+              </Actions>
             </ChipList>
           )}
-
-          <Actions {...anim()}>
-            {project.status === "wip" && <StatusBadge>{t.wip}</StatusBadge>}
-            {demo && (
-              <ButtonLink href={demo} target="_blank" rel="noopener noreferrer" {...cursor}>
-                {t.demo}
-                <ButtonArrow />
-              </ButtonLink>
-            )}
-            {repo && (
-              <ButtonLink href={repo} target="_blank" rel="noopener noreferrer" {...cursor}>
-                {t.code}
-                <ButtonArrow />
-              </ButtonLink>
-            )}
-          </Actions>
+          <LighthouseDesktop>
+            <Lighthouse
+              {...{
+                lighthouse,
+                anim,
+                demo,
+                t,
+                formatMonth,
+                language,
+                scoreLevel,
+                pageSpeedUrl,
+                cursor,
+                LIGHTHOUSE_KEYS,
+              }}
+            />
+          </LighthouseDesktop>
         </InfoCol>
       </Hero>
+      <LighthouseMobile>
+        <Lighthouse
+          {...{
+            lighthouse,
+            anim,
+            demo,
+            t,
+            formatMonth,
+            language,
+            scoreLevel,
+            pageSpeedUrl,
+            cursor,
+            LIGHTHOUSE_KEYS,
+          }}
+        />
+      </LighthouseMobile>
 
       <div {...anim()}>
         <Slider
@@ -182,33 +214,6 @@ const ProjectDetails = ({ project, prev, next }) => {
         <Section {...anim()}>
           <h3>{t.learnings}</h3>
           <p>{learnings}</p>
-        </Section>
-      )}
-
-      {lighthouse && (
-        <Section {...anim()}>
-          <h3>Lighthouse</h3>
-          <LighthouseList>
-            {LIGHTHOUSE_KEYS.map((key) => (
-              <li key={key}>
-                <strong data-score={scoreLevel(lighthouse[key])}>{lighthouse[key]}</strong>
-                <span>{t.lighthouseLabels[key]}</span>
-              </li>
-            ))}
-          </LighthouseList>
-          <LighthouseFooter>
-            {lighthouse.date && (
-              <small>
-                {t.measuredOn} · {formatMonth(lighthouse.date, language)}
-              </small>
-            )}
-            {demo && (
-              <ButtonLink href={pageSpeedUrl(demo)} target="_blank" rel="noopener noreferrer" {...cursor}>
-                {t.pageSpeed}
-                <ButtonArrow />
-              </ButtonLink>
-            )}
-          </LighthouseFooter>
         </Section>
       )}
 
